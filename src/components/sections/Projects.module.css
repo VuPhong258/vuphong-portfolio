@@ -1,0 +1,452 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.cardWrap {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(138, 99, 248, 0.35);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(138, 99, 248, 0.15);
+}
+
+/* ---------- Covers ---------- */
+.cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+  pointer-events: none;
+}
+
+.coverRag {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(90, 140, 255, 0.35), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(138, 99, 248, 0.4), transparent 55%),
+    #0b0a18;
+}
+
+.coverMusic {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(138, 99, 248, 0.45), transparent 55%),
+    radial-gradient(circle at 15% 85%, rgba(0, 255, 136, 0.18), transparent 50%),
+    #0a0b14;
+}
+
+/* UniRAG window */
+.ragWindow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  width: 78%;
+  height: 72%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 20, 0.75);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.card:hover .ragWindow,
+.card:hover .player {
+  transform: scale(1.04);
+}
+
+.ragSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8%;
+  padding: 10% 12%;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ragSideIcon {
+  color: #9c7afa;
+  font-size: 1.1rem;
+}
+
+.ragDoc {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ragChat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8%;
+  padding: 7% 8% 22%;
+}
+
+.bubbleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.botIcon {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  color: #5a8cff;
+}
+
+.bubble {
+  display: block;
+  height: 16px;
+  border-radius: 10px;
+}
+
+.bubbleUser {
+  align-self: flex-end;
+  width: 55%;
+  background: var(--accent-gradient);
+}
+
+.bubbleShort {
+  width: 38%;
+}
+
+.bubbleBot {
+  width: 80%;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ragInput {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 8%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.ragInput span {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Music player */
+.player {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6%;
+  width: 76%;
+  padding: 5%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 20, 0.72);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.album {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8a63f8 0%, #5a8cff 60%, #00c98a 100%);
+  box-shadow: 0 10px 30px rgba(138, 99, 248, 0.4);
+  font-size: 2.2rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.playerBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.trackTitle,
+.trackArtist {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.85);
+  width: 70%;
+}
+
+.trackArtist {
+  height: 7px;
+  width: 45%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+}
+
+.equalizer span {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #9c7afa, #5a8cff);
+  transform-origin: bottom;
+  animation: eq 1.2s ease-in-out infinite;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  width: 62%;
+  height: 100%;
+  background: var(--accent-gradient);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+}
+
+.playBtn {
+  padding: 5px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0a0b14;
+}
+
+/* ---------- Card body ---------- */
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 2rem;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.tag {
+  color: var(--accent);
+}
+
+.year {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.name {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.summary {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  padding: 1rem 0;
+  margin-bottom: 1.25rem;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.meta dt {
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.meta dd {
+  font-weight: 500;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.metrics li {
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(138, 99, 248, 0.12);
+  border: 1px solid rgba(138, 99, 248, 0.3);
+  font-family: var(--font-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #c9b8ff;
+}
+
+.techBlock {
+  margin-bottom: 1.75rem;
+}
+
+.techLabel {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer {
+  margin-top: auto;
+}
+
+.private {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-secondary);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 768px) {
+  .body {
+    padding: 1.5rem;
+  }
+  .name {
+    font-size: 1.6rem;
+  }
+  .album {
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .equalizer span {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}

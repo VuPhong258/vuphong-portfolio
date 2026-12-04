@@ -1,0 +1,325 @@
+/* Ported from the approved static hero (_legacy/css/style.css) */
+.heroSection {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem 4rem;
+  isolation: isolate;
+}
+
+.backgroundContainer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 75% 30%, #120d2a 0%, var(--bg) 60%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+  pointer-events: none;
+}
+
+/* Fade the hero into the page below */
+.overlay::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent 0%, var(--bg) 100%);
+}
+
+.heroContent {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.textWrapper {
+  max-width: 800px;
+}
+
+.greeting {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.mainTitle {
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.subTitle {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.description {
+  max-width: 600px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+}
+
+.ctaGroup {
+  display: flex;
+  gap: 1rem;
+}
+
+/* ---------- Hero footer ---------- */
+.heroFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding-top: 2rem;
+}
+
+.footerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.socialLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.socialLinks a:hover {
+  background: var(--text-primary);
+  color: var(--bg);
+  transform: translateY(-3px);
+}
+
+.statsGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.statWrap {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.statNumber {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statLabel {
+  font-family: var(--font-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.statLine {
+  width: 1px;
+  height: 32px;
+  background: var(--glass-border);
+}
+
+/* Scroll indicator */
+.scrollIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.scrollIndicator:hover {
+  color: var(--text-primary);
+}
+
+.mouse {
+  position: relative;
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+}
+
+.wheel {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--text-primary);
+  animation: wheel 2s ease infinite;
+}
+
+.scrollText {
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Availability glass card */
+.availabilityCard {
+  padding: 1.5rem 2rem;
+  max-width: 320px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.statusText {
+  font-family: var(--font-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.availabilityCard p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.pulseDot {
+  position: relative;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+}
+
+.pulseDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse 2s ease-out infinite;
+}
+
+/* ---------- Responsive (spec breakpoints) ---------- */
+@media (max-width: 1200px) {
+  .heroSection {
+    padding: 2rem;
+  }
+  .mainTitle {
+    font-size: 4.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .heroFooter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3rem;
+  }
+  .scrollIndicator {
+    display: none;
+  }
+  .footerLeft {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .availabilityCard {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 1.5rem;
+  }
+  .mainTitle {
+    font-size: 3.5rem;
+  }
+  .subTitle {
+    font-size: 1.4rem;
+  }
+  .description {
+    font-size: 1rem;
+  }
+  .ctaGroup {
+    flex-direction: column;
+  }
+  .footerLeft {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .statsGroup {
+    flex-wrap: wrap;
+  }
+  .statLine {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainTitle {
+    font-size: 2.8rem;
+  }
+  .subTitle {
+    font-size: 1.2rem;
+  }
+  .greeting {
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+  }
+}
