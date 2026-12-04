@@ -74,7 +74,7 @@ const en = {
           "Clarified requirements with stakeholders and turned them into features on the company's web platforms and internal admin system, across 5 backend and frontend repositories.",
           "Ran UAT on the staging environment before release, verifying features against business rules and updating test cases when requirements changed.",
           "Wrote 3+ step-by-step user guides with annotated screenshots so internal staff could use new features on their own.",
-          "Managed tasks in Trello and Google Sheets and followed the team's GitLab code review and release process.",
+          "Managed tasks in Trello and Google Sheets, used internal tools to look up data when investigating issues, and followed the team's GitLab code review and release process.",
         ],
       },
       {
@@ -118,7 +118,7 @@ const en = {
           "RAG application for academic advisory, supporting document management and question answering over Vietnamese academic documents.",
         points: [
           "Built the React and TypeScript frontend for document management and the question-answering interface.",
-          "Integrated the UI with the team's backend services (Spring Boot, Python, gRPC).",
+          "Integrated the UI with the team's backend services.",
         ],
         metrics: ["RAG pipeline", "Vietnamese documents", "Q&A interface"],
         tech: ["React", "TypeScript", "Spring Boot", "Python", "gRPC", "PostgreSQL", "Qdrant", "Gemini", "Docker"],
@@ -134,7 +134,7 @@ const en = {
           "Full-stack music streaming platform with a custom audio player, playlists, authentication and an admin analytics dashboard.",
         points: [
           "Built 12+ RESTful API endpoints covering songs, albums, playlists, authentication and admin analytics, plus a custom audio player with queue management.",
-          "Migrated the data layer from MongoDB to PostgreSQL, modeling 4 relational entities with Prisma ORM; integrated Clerk role-based authorization and Cloudinary uploads.",
+          "Migrated the data layer from MongoDB to PostgreSQL, modeling 4 relational entities with Prisma ORM; integrated Clerk role-based authorization and Cloudinary uploads for admin content management.",
           "Containerized 3 services (frontend, backend, PostgreSQL) with Docker Compose for consistent local development.",
         ],
         metrics: ["12+ API endpoints", "4 relational entities", "3 Docker services"],
@@ -144,7 +144,7 @@ const en = {
   },
   skills: {
     eyebrow: "Skills",
-    title: "Tools I work with every day.",
+    title: "My technical toolkit.",
     groups: [
       {
         id: "proficient",
@@ -205,6 +205,7 @@ const en = {
         message: "Please write at least 10 characters.",
         generic: "Something went wrong. Please try again or email me directly.",
         unavailable: "The form is not available right now. Please email me directly.",
+        rateLimited: "Too many messages in a short time. Please wait a few minutes or email me directly.",
       },
     },
   },
@@ -287,7 +288,7 @@ const vi: Dictionary = {
           "Làm rõ yêu cầu với các bên liên quan và triển khai thành tính năng trên nền tảng web và hệ thống quản trị nội bộ, trên 5 kho mã nguồn backend và frontend.",
           "Thực hiện UAT trên môi trường staging trước khi phát hành: kiểm tra tính năng theo quy tắc nghiệp vụ, cập nhật kịch bản kiểm thử khi yêu cầu thay đổi.",
           "Viết 3+ tài liệu hướng dẫn thao tác từng bước, kèm ảnh chụp màn hình có chú thích, giúp nhân viên nội bộ tự sử dụng tính năng mới.",
-          "Quản lý công việc trên Trello và Google Sheets, tuân thủ quy trình review code và phát hành trên GitLab của đội kỹ thuật.",
+          "Quản lý công việc trên Trello và Google Sheets, dùng công cụ nội bộ để tra cứu dữ liệu khi điều tra lỗi, tuân thủ quy trình review code và phát hành trên GitLab của đội kỹ thuật.",
         ],
       },
       {
@@ -331,7 +332,7 @@ const vi: Dictionary = {
           "Ứng dụng RAG tư vấn học vụ: quản lý tài liệu và hỏi đáp trên tài liệu học vụ tiếng Việt.",
         points: [
           "Xây dựng giao diện React và TypeScript cho phần quản lý tài liệu và màn hình hỏi đáp.",
-          "Kết nối giao diện với các dịch vụ backend của nhóm (Spring Boot, Python, gRPC).",
+          "Kết nối giao diện với các dịch vụ backend của nhóm.",
         ],
         metrics: ["Pipeline RAG", "Tài liệu tiếng Việt", "Giao diện hỏi đáp"],
         tech: ["React", "TypeScript", "Spring Boot", "Python", "gRPC", "PostgreSQL", "Qdrant", "Gemini", "Docker"],
@@ -347,7 +348,7 @@ const vi: Dictionary = {
           "Nền tảng nghe nhạc trực tuyến full-stack với trình phát nhạc tự xây dựng, playlist, xác thực và trang thống kê quản trị.",
         points: [
           "Xây dựng 12+ RESTful API cho bài hát, album, playlist, xác thực và thống kê quản trị, kèm trình phát nhạc tự xây dựng có hàng chờ phát.",
-          "Chuyển tầng dữ liệu từ MongoDB sang PostgreSQL, mô hình hóa 4 thực thể quan hệ bằng Prisma ORM; tích hợp phân quyền theo vai trò bằng Clerk và tải tệp lên Cloudinary.",
+          "Chuyển tầng dữ liệu từ MongoDB sang PostgreSQL, mô hình hóa 4 thực thể quan hệ bằng Prisma ORM; tích hợp phân quyền theo vai trò bằng Clerk và tải tệp lên Cloudinary cho trang quản trị nội dung.",
           "Đóng gói 3 dịch vụ (frontend, backend, PostgreSQL) bằng Docker Compose để môi trường phát triển luôn đồng nhất.",
         ],
         metrics: ["12+ API", "4 thực thể quan hệ", "3 dịch vụ Docker"],
@@ -357,7 +358,7 @@ const vi: Dictionary = {
   },
   skills: {
     eyebrow: "Kỹ năng",
-    title: "Công cụ tôi dùng mỗi ngày.",
+    title: "Bộ kỹ năng kỹ thuật của tôi.",
     groups: [
       {
         id: "proficient",
@@ -418,6 +419,7 @@ const vi: Dictionary = {
         message: "Vui lòng viết ít nhất 10 ký tự.",
         generic: "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email trực tiếp cho tôi.",
         unavailable: "Form tạm thời chưa hoạt động. Vui lòng gửi email trực tiếp cho tôi.",
+        rateLimited: "Bạn đã gửi quá nhiều tin trong thời gian ngắn. Vui lòng đợi vài phút hoặc gửi email trực tiếp cho tôi.",
       },
     },
   },

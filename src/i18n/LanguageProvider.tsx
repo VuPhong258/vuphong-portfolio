@@ -4,7 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useSyncExternalStore,
   type ReactNode,
@@ -50,7 +50,6 @@ type LanguageContextValue = {
   locale: Locale;
   t: Dictionary;
   setLocale: (locale: Locale) => void;
-  toggleLocale: () => void;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -69,19 +68,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     window.dispatchEvent(new Event(CHANGE_EVENT));
   }, []);
 
-  const toggleLocale = useCallback(
-    () => setLocale(readLocale() === "en" ? "vi" : "en"),
-    [setLocale]
-  );
-
-  // The tab title stays as set by Next metadata (same text works for both languages).
-  useEffect(() => {
+  // Re-apply what the inline boot script set on <html>: in development React's
+  // Strict Mode remount resets <html> to its JSX attributes and drops them.
+  // Runs before paint; a no-op in production. The tab title stays as set by
+  // Next metadata (same text works for both languages).
+  useLayoutEffect(() => {
+    document.documentElement.classList.add("js");
     document.documentElement.lang = locale;
   }, [locale]);
 
   const value = useMemo(
-    () => ({ locale, t: dictionaries[locale], setLocale, toggleLocale }),
-    [locale, setLocale, toggleLocale]
+    () => ({ locale, t: dictionaries[locale], setLocale }),
+    [locale, setLocale]
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

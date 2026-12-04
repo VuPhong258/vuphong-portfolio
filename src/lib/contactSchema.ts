@@ -15,5 +15,4 @@ export const contactSchema = z.object({
   website: z.string().max(200).optional(),
 });
 
-export type ContactInput = z.infer<typeof contactSchema>;
 export type ContactField = "name" | "email" | "message";

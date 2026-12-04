@@ -5,8 +5,16 @@ import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
+import { cacheLife } from "next/cache";
 
-export default function Home() {
+/** Copyright year, read at render and cached so the page stays prerendered. */
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
+
+export default async function Home() {
   return (
     <>
       <Navbar variant="sticky" />
@@ -17,7 +25,7 @@ export default function Home() {
         <Skills />
         <Contact />
       </main>
-      <Footer />
+      <Footer year={await getCurrentYear()} />
     </>
   );
 }

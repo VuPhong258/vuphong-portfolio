@@ -19,7 +19,7 @@ import { SectionHeader } from "./SectionHeader";
 import section from "./Section.module.css";
 import styles from "./Contact.module.css";
 
-type Status = "idle" | "sending" | "success" | "error" | "unavailable";
+type Status = "idle" | "sending" | "success" | "error" | "unavailable" | "limited";
 const FIELDS: ContactField[] = ["name", "email", "message"];
 
 export function Contact() {
@@ -76,7 +76,7 @@ export function Contact() {
         setStatus("success");
         form.reset();
       } else {
-        setStatus(res.status === 503 ? "unavailable" : "error");
+        setStatus(res.status === 503 ? "unavailable" : res.status === 429 ? "limited" : "error");
       }
     } catch {
       setStatus("error");
@@ -85,7 +85,7 @@ export function Contact() {
 
   const fieldError = (name: ContactField) =>
     errors[name] ? (
-      <p id={`contact-${name}-error`} className={styles.fieldError} role="alert">
+      <p id={`contact-${name}-error`} className={styles.fieldError}>
         {f.errors[name]}
       </p>
     ) : null;
@@ -220,11 +220,15 @@ export function Contact() {
                   {f.success}
                 </p>
               )}
-              {(status === "error" || status === "unavailable") && (
+              {(status === "error" || status === "unavailable" || status === "limited") && (
                 <p className={`${styles.notice} ${styles.error}`}>
                   <WarningCircleIcon weight="fill" aria-hidden="true" />
                   <span>
-                    {status === "unavailable" ? f.errors.unavailable : f.errors.generic}{" "}
+                    {status === "unavailable"
+                      ? f.errors.unavailable
+                      : status === "limited"
+                        ? f.errors.rateLimited
+                        : f.errors.generic}{" "}
                     <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
                   </span>
                 </p>

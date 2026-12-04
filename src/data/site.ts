@@ -2,7 +2,6 @@
 export const SITE = {
   name: "Tran Nguyen Vu Phong",
   shortName: "VU PHONG",
-  role: "Software Developer",
   email: "trannguyenvuphong258@gmail.com",
   github: "https://github.com/VuPhong258",
   githubHandle: "VuPhong258",
@@ -11,8 +10,6 @@ export const SITE = {
     en: "/cv/Tran-Nguyen-Vu-Phong-CV-EN.pdf",
     vi: "/cv/Tran-Nguyen-Vu-Phong-CV-VI.pdf",
   },
-  /** Copyright year. Kept static so the page can be fully prerendered. */
-  year: 2026,
 } as const;
 
 /** Absolute origin of the site, without a trailing slash. */

@@ -5,7 +5,8 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import { SITE } from "@/data/site";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+/** `year` comes from the server (cached), so it rolls over without a code edit. */
+export function Footer({ year }: { year: number }) {
   const { t } = useLanguage();
 
   return (
@@ -14,7 +15,7 @@ export function Footer() {
         <div className={styles.brand}>
           <CubeTransparentIcon aria-hidden="true" className={styles.logo} />
           <p>
-            © {SITE.year} {SITE.name}. {t.footer.rights}
+            © {year} {SITE.name}. {t.footer.rights}
             <span className={styles.built}> · {t.footer.builtWith}</span>
           </p>
         </div>
