@@ -4,14 +4,14 @@ import { useEffect, useRef } from "react";
 import styles from "./HeroVideo.module.css";
 
 const SOURCES = [
-  { src: "/video/hero-aurora.webm", type: "video/webm" },
-  { src: "/video/hero-aurora.mp4", type: "video/mp4" },
+  { src: "/video/hero-reel.webm", type: "video/webm" },
+  { src: "/video/hero-reel.mp4", type: "video/mp4" },
 ];
 
 type NetworkInformation = { saveData?: boolean };
 
 /**
- * Aurora background video (rendered by scripts/render-hero-video.mjs).
+ * Background reel (four code-drawn scenes, rendered by scripts/render-hero-video.mjs).
  *
  * The poster paints with the page; the video sources are attached only after
  * hydration so they never compete with first paint, and the video fades in

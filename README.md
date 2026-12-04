@@ -24,6 +24,15 @@ npm run lint
 
 When your CV changes: replace the two PDFs and update `dictionaries.ts` (the `vi` object must have the same keys as `en`, TypeScript will tell you if one is missing).
 
+## Hero background video
+
+The hero reel (`public/video/hero-reel.*`) is drawn by code in `scripts/render-hero-video.mjs`: four scenes (code wall, data globe, neon grid, hyperspace) joined by ffmpeg transitions, ~15 s, looping seamlessly. To change it, edit the scene functions and re-render (needs [ffmpeg](https://ffmpeg.org) on your PATH; takes a few minutes):
+
+```bash
+npm i --no-save @napi-rs/canvas   # once; kept out of package.json so deploys stay lean
+npm run render:video
+```
+
 ## Contact form (Resend)
 
 The form posts to `/api/contact`, which emails you through [Resend](https://resend.com).
