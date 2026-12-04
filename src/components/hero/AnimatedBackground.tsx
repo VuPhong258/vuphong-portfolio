@@ -19,8 +19,9 @@ const POINTER_DISTANCE = 180;
  * Code-drawn hero background: drifting purple/blue glows plus a constellation
  * of particles that link up near each other and near the pointer.
  * Static frame under prefers-reduced-motion; paused while the tab is hidden.
+ * With `particlesOnly` the glows are skipped (the aurora video supplies colour).
  */
-export function AnimatedBackground() {
+export function AnimatedBackground({ particlesOnly = false }: { particlesOnly?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export function AnimatedBackground() {
       ctx.clearRect(0, 0, width, height);
 
       const base = Math.max(width, height);
-      for (const b of BLOBS) {
+      for (const b of particlesOnly ? [] : BLOBS) {
         const cx = width * (b.x + Math.sin(t * b.speed + b.phase) * b.ax);
         const cy = height * (b.y + Math.cos(t * b.speed * 1.3 + b.phase) * b.ay);
         const radius = base * b.radius;
@@ -188,7 +189,12 @@ export function AnimatedBackground() {
       reducedMotion.removeEventListener("change", onMotionChange);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, []);
+  }, [particlesOnly]);
 
-  return <canvas ref={canvasRef} style={{ display: "block", width: "100%", height: "100%" }} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      style={{ position: "absolute", inset: 0, display: "block", width: "100%", height: "100%" }}
+    />
+  );
 }

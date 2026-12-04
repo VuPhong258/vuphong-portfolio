@@ -14,6 +14,7 @@ import {
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { Reveal } from "@/components/ui/Reveal";
 import { SITE } from "@/data/site";
+import { Parallax } from "@/components/motion/Parallax";
 import { SectionHeader } from "./SectionHeader";
 import section from "./Section.module.css";
 import styles from "./Projects.module.css";
@@ -22,26 +23,28 @@ import styles from "./Projects.module.css";
 function UniRagCover() {
   return (
     <div className={`${styles.cover} ${styles.coverRag}`} aria-hidden="true">
-      <div className={styles.ragWindow}>
-        <div className={styles.ragSidebar}>
-          <FilesIcon className={styles.ragSideIcon} />
-          {[72, 54, 64, 46].map((w) => (
-            <span key={w} className={styles.ragDoc} style={{ width: `${w}%` }} />
-          ))}
-        </div>
-        <div className={styles.ragChat}>
-          <span className={`${styles.bubble} ${styles.bubbleUser}`} />
-          <div className={styles.bubbleRow}>
-            <BrainIcon className={styles.botIcon} weight="duotone" />
-            <span className={`${styles.bubble} ${styles.bubbleBot}`} />
+      <Parallax distance={32} scaleFrom={1.06} className={styles.coverScene}>
+        <div className={styles.ragWindow}>
+          <div className={styles.ragSidebar}>
+            <FilesIcon className={styles.ragSideIcon} />
+            {[72, 54, 64, 46].map((w) => (
+              <span key={w} className={styles.ragDoc} style={{ width: `${w}%` }} />
+            ))}
           </div>
-          <span className={`${styles.bubble} ${styles.bubbleUser} ${styles.bubbleShort}`} />
-          <div className={styles.ragInput}>
-            <ChatCircleTextIcon />
-            <span />
+          <div className={styles.ragChat}>
+            <span className={`${styles.bubble} ${styles.bubbleUser}`} />
+            <div className={styles.bubbleRow}>
+              <BrainIcon className={styles.botIcon} weight="duotone" />
+              <span className={`${styles.bubble} ${styles.bubbleBot}`} />
+            </div>
+            <span className={`${styles.bubble} ${styles.bubbleUser} ${styles.bubbleShort}`} />
+            <div className={styles.ragInput}>
+              <ChatCircleTextIcon />
+              <span />
+            </div>
           </div>
         </div>
-      </div>
+      </Parallax>
     </div>
   );
 }
@@ -50,27 +53,29 @@ function UniRagCover() {
 function MusicCover() {
   return (
     <div className={`${styles.cover} ${styles.coverMusic}`} aria-hidden="true">
-      <div className={styles.player}>
-        <div className={styles.album}>
-          <MusicNotesIcon weight="fill" />
+      <Parallax distance={32} scaleFrom={1.06} className={styles.coverScene}>
+        <div className={styles.player}>
+          <div className={styles.album}>
+            <MusicNotesIcon weight="fill" />
+          </div>
+          <div className={styles.playerBody}>
+            <span className={styles.trackTitle} />
+            <span className={styles.trackArtist} />
+            <div className={styles.equalizer}>
+              {Array.from({ length: 14 }, (_, i) => (
+                <span key={i} style={{ animationDelay: `${(i % 7) * -0.17}s` }} />
+              ))}
+            </div>
+            <div className={styles.progress}>
+              <span />
+            </div>
+            <div className={styles.controls}>
+              <PauseIcon weight="fill" className={styles.playBtn} />
+              <SkipForwardIcon weight="fill" />
+            </div>
+          </div>
         </div>
-        <div className={styles.playerBody}>
-          <span className={styles.trackTitle} />
-          <span className={styles.trackArtist} />
-          <div className={styles.equalizer}>
-            {Array.from({ length: 14 }, (_, i) => (
-              <span key={i} style={{ animationDelay: `${(i % 7) * -0.17}s` }} />
-            ))}
-          </div>
-          <div className={styles.progress}>
-            <span />
-          </div>
-          <div className={styles.controls}>
-            <PauseIcon weight="fill" className={styles.playBtn} />
-            <SkipForwardIcon weight="fill" />
-          </div>
-        </div>
-      </div>
+      </Parallax>
     </div>
   );
 }
@@ -125,7 +130,7 @@ export function Projects() {
                       </div>
                     </dl>
 
-                    <ul className={styles.points}>
+                    <ul className={`${styles.points} stagger`}>
                       {item.points.map((point) => (
                         <li key={point}>{point}</li>
                       ))}
@@ -139,7 +144,7 @@ export function Projects() {
 
                     <div className={styles.techBlock}>
                       <p className={styles.techLabel}>{p.techLabel}</p>
-                      <ul className={styles.tech}>
+                      <ul className={`${styles.tech} stagger`}>
                         {item.tech.map((tech) => (
                           <li key={tech} className="chip">
                             {tech}

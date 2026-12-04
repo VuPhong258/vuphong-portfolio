@@ -1,0 +1,20 @@
+/* Poster first (tiny webp), the video fades in over it once playing. */
+.layer {
+  position: absolute;
+  inset: 0;
+  background: url("/video/hero-aurora-poster.webp") center / cover no-repeat;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.video.playing {
+  opacity: 1;
+}

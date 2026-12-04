@@ -52,7 +52,7 @@ export function Skills() {
                     <h3 className={styles.title}>{group.title}</h3>
                     <span className={styles.count}>{group.items.length}</span>
                   </div>
-                  <ul className={styles.items}>
+                  <ul className={`${styles.items} stagger`}>
                     {group.items.map((item) => (
                       <li key={item} className={`chip ${featured ? styles.chipStrong : ""}`}>
                         {item}

@@ -219,6 +219,48 @@ button {
   transform: none;
 }
 
+/* Lists inside a reveal enter one item after another (CSS only, so content
+   stays visible without JS). The animation fills backwards only, so once it
+   ends the items' own hover transforms and transitions apply again. */
+.js .reveal:not(.is-visible) .stagger > *,
+.js .reveal.stagger:not(.is-visible) > * {
+  opacity: 0;
+}
+
+.js .reveal.is-visible .stagger > *,
+.js .reveal.is-visible.stagger > * {
+  animation: staggerIn 0.6s var(--ease-out-expo) backwards;
+  animation-delay: calc(var(--reveal-delay, 0s) + 0.2s + var(--i, 0) * 60ms);
+}
+
+.stagger > :nth-child(1) { --i: 0; }
+.stagger > :nth-child(2) { --i: 1; }
+.stagger > :nth-child(3) { --i: 2; }
+.stagger > :nth-child(4) { --i: 3; }
+.stagger > :nth-child(5) { --i: 4; }
+.stagger > :nth-child(6) { --i: 5; }
+.stagger > :nth-child(7) { --i: 6; }
+.stagger > :nth-child(8) { --i: 7; }
+.stagger > :nth-child(9) { --i: 8; }
+.stagger > :nth-child(10) { --i: 9; }
+.stagger > :nth-child(11) { --i: 10; }
+.stagger > :nth-child(12) { --i: 11; }
+.stagger > :nth-child(n + 13) { --i: 12; }
+
+/* Parallax: --p (0 → 1 through the viewport) comes from useScrollLinked.
+   Rest state (--p unset: no JS, reduced motion) is untransformed. */
+.parallax {
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * var(--parallax-distance, 0px)))
+    scale(calc(1 + var(--parallax-scale, 0) * max(0, 1 - 2 * var(--p, 0.5))));
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -264,6 +306,11 @@ button {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  /* !important: must beat the (more specific) hidden/animated stagger rules */
+  .stagger > * {
+    opacity: 1 !important;
+    animation: none !important;
   }
   *,
   *::before,

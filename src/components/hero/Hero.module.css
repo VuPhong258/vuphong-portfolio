@@ -323,3 +323,20 @@
     letter-spacing: 1.5px;
   }
 }
+
+/* Scroll-out: --p (0 → 1 while the hero leaves) comes from useScrollLinked.
+   Without JS or under reduced motion --p is unset and nothing moves. */
+.backgroundScene {
+  position: absolute;
+  inset: 0;
+  transform: scale(calc(1 + var(--p, 0) * 0.08));
+}
+
+.heroContent,
+.heroFooterWrap {
+  opacity: max(0, calc(1 - var(--p, 0) / 0.75));
+}
+
+.heroContent {
+  transform: translateY(calc(var(--p, 0) * -60px));
+}

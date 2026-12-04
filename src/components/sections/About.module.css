@@ -99,6 +99,10 @@
   font-size: 1.5rem;
 }
 
+.timelineWrap {
+  position: relative;
+}
+
 .timeline {
   position: relative;
   list-style: none;
@@ -115,8 +119,35 @@
   bottom: 0.5rem;
   left: 5px;
   width: 2px;
-  background: linear-gradient(180deg, var(--accent), rgba(90, 140, 255, 0.15));
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 2px;
+}
+
+/* Bright line drawn over the faint track as the visitor scrolls */
+.timelineLine {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 5px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), #5a8cff);
+  box-shadow: 0 0 10px rgba(138, 99, 248, 0.5);
+  transform-origin: 50% 0;
+  /* --p from useScrollLinked. Without JS the line is full; with JS it starts
+     empty (no full-then-collapse flash before the first scroll update). */
+  transform: scaleY(var(--p, 1));
+}
+
+:global(.js) .timelineLine {
+  transform: scaleY(var(--p, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) .timelineLine {
+    transform: none;
+  }
 }
 
 .timelineItem {
@@ -126,6 +157,7 @@
 .timelineItem::before {
   content: "";
   position: absolute;
+  z-index: 2; /* above the drawn line */
   top: 1.85rem;
   left: calc(-1.75rem);
   width: 12px;
@@ -134,6 +166,17 @@
   background: var(--bg);
   border: 2px solid var(--accent);
   box-shadow: 0 0 0 4px rgba(138, 99, 248, 0.15);
+  transition:
+    background-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+/* The dot lights up once its card has scrolled in */
+.timelineItem:has(> :global(.is-visible))::before {
+  background: var(--accent);
+  box-shadow:
+    0 0 0 4px rgba(138, 99, 248, 0.25),
+    0 0 16px rgba(138, 99, 248, 0.7);
 }
 
 .jobCard,

@@ -98,7 +98,7 @@ export function Contact() {
         <div>
           <SectionHeader id="contact" eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
 
-          <Reveal className={styles.methods}>
+          <Reveal className={`${styles.methods} stagger`}>
             <div className={styles.method}>
               <span className={styles.methodIcon}>
                 <EnvelopeSimpleIcon aria-hidden="true" />

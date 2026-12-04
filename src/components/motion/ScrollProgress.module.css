@@ -1,0 +1,20 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60; /* above the sticky navbar (50) */
+  height: 2px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), #5a8cff);
+  box-shadow: 0 0 10px rgba(138, 99, 248, 0.6);
+  pointer-events: none;
+  transform: scaleX(0);
+  transition: transform 0.12s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

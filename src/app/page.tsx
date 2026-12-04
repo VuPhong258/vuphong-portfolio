@@ -5,6 +5,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { cacheLife } from "next/cache";
 
 /** Copyright year, read at render and cached so the page stays prerendered. */
@@ -17,6 +18,7 @@ async function getCurrentYear() {
 export default async function Home() {
   return (
     <>
+      <ScrollProgress />
       <Navbar variant="sticky" />
       <main>
         <Hero />
